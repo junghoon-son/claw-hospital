@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic Hospital — An Acute-Care Facility</title>
+<meta name="description" content="Agentic Hospital (formerly Claw General). 412 licensed beds. Level II Trauma Center. Magnet-designated (probation pending). Est. 1923.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='12' fill='%230a4a6b'/%3E%3Cpath d='M40 20h20v25h25v20H60v25H40V65H15V45h25z' fill='white'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --primary: #0a4a6b;
+    --primary-light: #0e6e8a;
+    --teal: #0e8a9c;
+    --accent: #d97757;
+    --accent-dark: #b85d3f;
+    --text: #1f2937;
+    --text-soft: #4b5563;
+    --text-faint: #6b7280;
+    --bg: #fafaf7;
+    --bg-card: #ffffff;
+    --border: #e5e1d8;
+    --highlight: #fef3e2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.55;
+    font-size: 16px;
+  }
+  a { color: var(--primary-light); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  h1, h2, h3, h4 { color: var(--primary); font-weight: 600; line-height: 1.2; }
+  h1 { font-size: 2.6rem; }
+  h2 { font-size: 2rem; margin-bottom: 0.5rem; }
+  h3 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+  h4 { font-size: 1.05rem; }
+  p { margin-bottom: 0.75rem; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* UTILITY BAR */
+  .utility {
+    background: var(--primary);
+    color: #d8e8ef;
+    font-size: 0.82rem;
+    padding: 0.4rem 0;
+  }
+  .utility .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+  .utility a { color: #d8e8ef; margin-right: 1rem; }
+  .utility a:hover { color: white; }
+  .utility .right a:last-child { margin-right: 0; }
+
+  /* HEADER */
+  header.main {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; gap: 2rem; }
+  .logo { display: flex; align-items: center; gap: 0.75rem; }
+  .logo-mark {
+    width: 44px; height: 44px; border-radius: 8px;
+    background: var(--primary);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 700; font-size: 1.4rem;
+  }
+  .logo-text strong { color: var(--primary); font-size: 1.25rem; display: block; line-height: 1.1; }
+  .logo-text span { color: var(--text-faint); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  nav.main ul { list-style: none; display: flex; gap: 1.6rem; }
+  nav.main a { color: var(--text); font-weight: 500; font-size: 0.95rem; }
+  nav.main a:hover { color: var(--primary-light); text-decoration: none; }
+  .cta {
+    background: var(--accent); color: white;
+    padding: 0.6rem 1.1rem; border-radius: 6px; font-weight: 600;
+    border: none; cursor: pointer;
+    transition: background 0.15s;
+  }
+  .cta:hover { background: var(--accent-dark); text-decoration: none; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 60%, var(--teal) 100%);
+    color: white;
+    padding: 4.5rem 0 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; right: -100px; top: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+  }
+  .hero-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; align-items: center; position: relative; z-index: 1; }
+  .hero h1 { color: white; margin-bottom: 1rem; }
+  .hero .tag { font-size: 1.15rem; opacity: 0.9; margin-bottom: 1.5rem; }
+  .hero-stats { display: flex; gap: 2rem; margin-top: 2rem; flex-wrap: wrap; }
+  .stat { color: white; }
+  .stat .num { font-size: 2rem; font-weight: 700; display: block; line-height: 1; }
+  .stat .label { font-size: 0.85rem; opacity: 0.85; }
+  .hero-card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+  .hero-card h3 { color: white; font-size: 1rem; margin-bottom: 0.75rem; }
+  .hero-card ul { list-style: none; }
+  .hero-card li { padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 0.9rem; }
+  .hero-card li:last-child { border-bottom: none; }
+  .hero-card .label { opacity: 0.8; }
+  .hero-card .value { float: right; font-weight: 600; }
+
+  /* SECTIONS */
+  section { padding: 4rem 0; }
+  section.alt { background: white; }
+  .section-head { margin-bottom: 2.5rem; max-width: 720px; }
+  .section-head .eyebrow { color: var(--accent); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .section-head p { color: var(--text-soft); font-size: 1.05rem; }
+
+  /* I WANT TO grid */
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  .quick {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    cursor: pointer;
+    display: block;
+    color: inherit;
+  }
+  .quick:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(10, 74, 107, 0.1);
+    border-color: var(--primary-light);
+    text-decoration: none;
+  }
+  .quick .icon {
+    width: 36px; height: 36px;
+    background: var(--highlight);
+    color: var(--accent);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+  .quick h4 { color: var(--primary); margin-bottom: 0.25rem; }
+  .quick p { color: var(--text-soft); font-size: 0.88rem; margin: 0; }
+
+  /* SKILLS / SPECIALISTS */
+  .specialists {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+  .specialist {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--teal);
+    border-radius: 8px;
+    padding: 1.5rem;
+  }
+  .specialist h4 { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+  .specialist .badge {
+    background: var(--primary); color: white;
+    padding: 0.15rem 0.55rem;
+    font-size: 0.72rem;
+    border-radius: 4px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .specialist p { color: var(--text-soft); font-size: 0.93rem; margin: 0; }
+
+  /* DEPARTMENTS */
+  .depts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  .dept {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .dept:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(10, 74, 107, 0.08); }
+  .dept-banner {
+    height: 72px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--teal) 100%);
+    position: relative;
+    color: white;
+    padding: 1rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    display: flex; align-items: flex-end;
+  }
+  .dept-banner.acc-1 { background: linear-gradient(135deg, #0a4a6b 0%, #0e8a9c 100%); }
+  .dept-banner.acc-2 { background: linear-gradient(135deg, #1f4068 0%, #d97757 130%); }
+  .dept-banner.acc-3 { background: linear-gradient(135deg, #2d5f4a 0%, #0e8a9c 100%); }
+  .dept-banner.acc-4 { background: linear-gradient(135deg, #6b3a4a 0%, #d97757 130%); }
+  .dept-banner.acc-5 { background: linear-gradient(135deg, #3a3a5f 0%, #0e6e8a 100%); }
+  .dept-banner.acc-6 { background: linear-gradient(135deg, #4a3a6b 0%, #0e8a9c 100%); }
+  .dept-body { padding: 1.25rem; }
+  .dept-body p { color: var(--text-soft); font-size: 0.92rem; margin-bottom: 0.5rem; }
+  .dept-body .chair { font-size: 0.82rem; color: var(--text-faint); }
+  .dept-body .chair strong { color: var(--text); }
+
+  /* DOCTORS */
+  .docs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+  .doc {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+  }
+  .doc .avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--teal) 100%);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; font-weight: 700;
+  }
+  .doc h4 { font-size: 1.05rem; margin-bottom: 0.15rem; }
+  .doc .role { color: var(--text-faint); font-size: 0.85rem; margin-bottom: 0.75rem; }
+  .doc .quote { font-size: 0.85rem; color: var(--text-soft); font-style: italic; line-height: 1.5; }
+
+  /* PATIENT STORIES */
+  .stories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .story {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .story-banner {
+    height: 100px;
+    background: var(--highlight);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+  }
+  .story-body { padding: 1.5rem; }
+  .story-body h4 { margin-bottom: 0.5rem; }
+  .story-body .meta { font-size: 0.82rem; color: var(--text-faint); margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .story-body p { color: var(--text-soft); font-size: 0.93rem; }
+
+  /* MENU */
+  .menu-section { background: linear-gradient(180deg, var(--bg) 0%, white 100%); }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .menu-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2rem;
+  }
+  .menu-card h3 { margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--accent); }
+  .menu-item {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 0.5rem 0;
+    border-bottom: 1px dotted var(--border);
+  }
+  .menu-item:last-child { border-bottom: none; }
+  .menu-item .name { font-weight: 500; }
+  .menu-item .price { color: var(--text-faint); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+  .menu-warning {
+    background: var(--highlight);
+    border-left: 3px solid var(--accent);
+    padding: 0.75rem 1rem;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--text-soft);
+  }
+
+  /* QUALITY UPDATES */
+  .updates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .update {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem;
+  }
+  .update .date { color: var(--accent); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.4rem; }
+  .update h4 { font-size: 1rem; margin-bottom: 0.5rem; }
+  .update p { color: var(--text-soft); font-size: 0.9rem; margin-bottom: 0.75rem; }
+  .update a { font-size: 0.88rem; font-weight: 600; }
+
+  /* CAREERS */
+  .careers-block {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--teal) 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 3rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+  .careers-block h2 { color: white; }
+  .careers-block p { opacity: 0.92; margin-bottom: 1rem; }
+  .careers-block .openings { color: white; font-size: 0.9rem; opacity: 0.9; }
+  .careers-block ul { list-style: none; padding: 0; }
+  .careers-block li { padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.15); }
+  .careers-block li:last-child { border: none; }
+
+  /* FOOTER */
+  footer {
+    background: #06324a;
+    color: #b8cdd9;
+    padding: 3rem 0 1.5rem;
+    margin-top: 0;
+    font-size: 0.9rem;
+  }
+  .foot-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+  footer h4 { color: white; font-size: 0.92rem; margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  footer ul { list-style: none; }
+  footer li { padding: 0.25rem 0; }
+  footer a { color: #b8cdd9; }
+  footer a:hover { color: white; text-decoration: underline; }
+  .foot-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 1.5rem;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    color: #88a3b3;
+    font-size: 0.82rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-grid, .careers-block { grid-template-columns: 1fr; }
+    .quick-grid, .specialists, .depts, .docs, .stories, .updates, .menu-grid { grid-template-columns: 1fr 1fr; }
+    nav.main ul { display: none; }
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.6rem; }
+    section { padding: 3rem 0; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .quick-grid, .specialists, .depts, .docs, .stories, .updates, .menu-grid, .foot-grid { grid-template-columns: 1fr; }
+    .hero { padding: 3rem 0 2.5rem; }
+    .careers-block { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- UTILITY BAR -->
+<div class="utility">
+  <div class="container">
+    <div class="left">
+      <a href="#">For Patients</a>
+      <a href="#">For Visitors</a>
+      <a href="#">For Providers</a>
+      <a href="#">For Agents</a>
+    </div>
+    <div class="right">
+      <a href="#">MyChart Login</a>
+      <a href="#">Pay Your Bill</a>
+      <a href="#">Find a Doctor</a>
+      <a href="#"> Search</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="main">
+  <div class="container header-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark">+</div>
+      <div class="logo-text">
+        <strong>Agentic Hospital</strong>
+        <span>Formerly Claw General &middot; Est. 1923</span>
+      </div>
+    </a>
+    <nav class="main">
+      <ul>
+        <li><a href="#departments">Departments</a></li>
+        <li><a href="#specialists">Find a Specialist</a></li>
+        <li><a href="#doctors">Our Doctors</a></li>
+        <li><a href="#stories">Patient Stories</a></li>
+        <li><a href="#quality">Quality &amp; Safety</a></li>
+        <li><a href="#careers">Careers</a></li>
+      </ul>
+    </nav>
+    <a href="#" class="cta">Page an Agent</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <h1>An Acute-Care Facility.</h1>
+        <p class="tag">412 licensed beds. Level II Trauma Center. Magnet-designated (probation pending).<br>
+        Caring for humans, agents, and one cat since 1923.</p>
+        <a href="#specialists" class="cta">Page a Specialist</a>
+        <a href="#departments" style="margin-left: 1rem; color: white; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,0.5);">Explore Departments &rarr;</a>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="num">412</span>
+            <span class="label">Licensed Beds</span>
+          </div>
+          <div class="stat">
+            <span class="num">2,800</span>
+            <span class="label">Employees</span>
+          </div>
+          <div class="stat">
+            <span class="num">74k</span>
+            <span class="label">ED Visits/yr</span>
+          </div>
+          <div class="stat">
+            <span class="num">4,200+</span>
+            <span class="label">Babies (Delacroix's count)</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Today at Agentic</h3>
+        <ul>
+          <li><span class="label">ED door-to-CT</span><span class="value">7 min avg</span></li>
+          <li><span class="label">Door-to-balloon (STEMI)</span><span class="value">64 min</span></li>
+          <li><span class="label">Door-to-needle (stroke)</span><span class="value">47 min</span></li>
+          <li><span class="label">Hand hygiene</span><span class="value">84% &uarr;</span></li>
+          <li><span class="label">M&amp;M this Wed.</span><span class="value">Auditorium B</span></li>
+          <li><span class="label">Lou's chili</span><span class="value">Friday</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- I WANT TO -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">I Want To</div>
+      <h2>Get to where you're going.</h2>
+      <p>The fastest paths to the most common things. The information desk in the lobby is staffed by Mrs. Wickersham; she will also help you, if you ask politely.</p>
+    </div>
+    <div class="quick-grid">
+      <a class="quick" href="#specialists">
+        <div class="icon">P</div>
+        <h4>Page a specialist</h4>
+        <p>Triage, code blue, rounds, discharge — any of our on-call agents.</p>
+      </a>
+      <a class="quick" href="#doctors">
+        <div class="icon">D</div>
+        <h4>Find a doctor</h4>
+        <p>Browse our 40+ attendings, by department or by name.</p>
+      </a>
+      <a class="quick" href="#departments">
+        <div class="icon">M</div>
+        <h4>See the floor map</h4>
+        <p>Buildings, wings, pavilions. Yes, the East Wing slopes 4 inches.</p>
+      </a>
+      <a class="quick" href="#menu">
+        <div class="icon">C</div>
+        <h4>Today's cafeteria menu</h4>
+        <p>Lou's specials. Pablo's Tuesday tacos. Greta's salad bar (don't compress the lid).</p>
+      </a>
+      <a class="quick" href="#quality">
+        <div class="icon">Q</div>
+        <h4>Quality &amp; safety updates</h4>
+        <p>Public M&amp;M case summaries. We learn out loud.</p>
+      </a>
+      <a class="quick" href="#stories">
+        <div class="icon">S</div>
+        <h4>Patient stories</h4>
+        <p>Mr. Donaldson, Bev Watkins, Frank, Baby Quinn, and others.</p>
+      </a>
+      <a class="quick" href="#">
+        <div class="icon">B</div>
+        <h4>Pay your bill</h4>
+        <p>Voss has thoughts about this. Pay anyway.</p>
+      </a>
+      <a class="quick" href="#careers">
+        <div class="icon">J</div>
+        <h4>Join us</h4>
+        <p>Three open positions. Wellness Wednesday is mandatory.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALISTS / SKILLS -->
+<section class="alt" id="specialists">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Find a Specialist</div>
+      <h2>Our on-call agents.</h2>
+      <p>Page any of our specialists for the corresponding situation. Each is a dedicated agent with a clear scope, available 24/7. The full handbook is in the House Staff manual.</p>
+    </div>
+    <div class="specialists">
+      <div class="specialist">
+        <h4><span class="badge">/triage</span> Severity Assessment</h4>
+        <p>ED-style ESI sorting for any incoming task or alert. Nurse Dee Rivera holds the line. The binder is sacred.</p>
+      </div>
+      <div class="specialist">
+        <h4><span class="badge">/code-blue</span> Production Incident Response</h4>
+        <p>Stop everything. Calm hands, loud monitor, quiet voices. ACLS-aligned roles, 2-min loops, reversible-first.</p>
+      </div>
+      <div class="specialist">
+        <h4><span class="badge">/rounds</span> Daily Walk-Through</h4>
+        <p>Structured presentation of each in-flight task. HPI, exam, assessment, numbered plan, disposition. Mwangi expects concision.</p>
+      </div>
+      <div class="specialist">
+        <h4><span class="badge">/discharge</span> Pre-Ship Checklist</h4>
+        <p>Vitals stable, tolerating PO, ambulating, follow-up in place. Don't discharge after dark.</p>
+      </div>
+      <div class="specialist">
+        <h4><span class="badge">/consult-pharmacy</span> Dependency Review</h4>
+        <p>Five-rights check, medication reconciliation, drug interactions. Achebe is watching.</p>
+      </div>
+      <div class="specialist">
+        <h4><span class="badge">/radiology-read</span> Log &amp; Trace Analysis</h4>
+        <p>Systematic review with pertinent negatives, findings, and an impression. Reading room kept at 64°F.</p>
+      </div>
+      <div class="specialist">
+        <h4><span class="badge">/m-and-m</span> Morbidity &amp; Mortality Conference</h4>
+        <p>Postmortem facilitation. Holloway chairs. The point is the system, not the person.</p>
+      </div>
+      <div class="specialist">
+        <h4><span class="badge">/chaplaincy</span> A Brief Check-In</h4>
+        <p>No code is run, no tickets are closed. Sister Mary Margaret listens and does not judge.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPARTMENTS -->
+<section id="departments">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Care Where You Need It</div>
+      <h2>Our departments.</h2>
+      <p>Twenty-eight clinical departments and divisions across the main building, the East Wing, the West Wing, the East Pavilion, and the West Pavilion. Hourly cleaning by Reggie Coleman's team.</p>
+    </div>
+    <div class="depts">
+      <div class="dept">
+        <div class="dept-banner acc-1">Emergency Medicine</div>
+        <div class="dept-body">
+          <p>42 beds. Level II Trauma. STEMI &amp; stroke receiving. ~74,000 visits/year. The trauma cart has not moved since 2009.</p>
+          <p class="chair">Chair: <strong>Dr. Jasper Cole</strong> &middot; ED DON: <strong>Wendy McCallister</strong></p>
+        </div>
+      </div>
+      <div class="dept">
+        <div class="dept-banner acc-2">Critical Care / ICU</div>
+        <div class="dept-body">
+          <p>24 mixed med/surg + 8 CCU + 12 surgical ICU. Words are expensive. The candle station is real.</p>
+          <p class="chair">Chair: <strong>Dr. Naomi Eberhardt</strong></p>
+        </div>
+      </div>
+      <div class="dept">
+        <div class="dept-banner acc-3">Cardiology</div>
+        <div class="dept-body">
+          <p>Cath Lab, Echo, EP, CCU. STEMI receiving center; door-to-balloon 64 min. Bow ties on Mondays were not required, but interns who wear them get a small nod.</p>
+          <p class="chair">Chair: <strong>Dr. Lillian Vasquez</strong></p>
+        </div>
+      </div>
+      <div class="dept">
+        <div class="dept-banner acc-4">Surgery</div>
+        <div class="dept-body">
+          <p>12 ORs + 2 hybrid suites. General, vascular, cardiothoracic, neuro, ortho, ENT, urology, ophtho, OB OR. Surgeons walk briskly. <em>Nobody runs.</em></p>
+          <p class="chair">Chief of Surgery: <strong>Dr. Konstantin Petrov</strong></p>
+        </div>
+      </div>
+      <div class="dept">
+        <div class="dept-banner acc-5">Internal Medicine</div>
+        <div class="dept-body">
+          <p>Hospitalist 24/7. Eleven sub-specialty divisions. Mwangi quotes Osler. Sundaram color-codes the census.</p>
+          <p class="chair">Chair: <strong>Dr. Aisha Mwangi</strong></p>
+        </div>
+      </div>
+      <div class="dept">
+        <div class="dept-banner acc-6">Pediatrics</div>
+        <div class="dept-body">
+          <p>24 inpatient + 6 PICU + Level III NICU. Family-centered rounding, stickers non-negotiable.</p>
+          <p class="chair">Chair: <strong>Dr. Beatrice "Bea" Lin</strong></p>
+        </div>
+      </div>
+      <div class="dept">
+        <div class="dept-banner acc-1">Obstetrics &amp; Gynecology</div>
+        <div class="dept-body">
+          <p>L&amp;D, postpartum, NICU adjacent, dedicated OB OR. ~4,200 babies and counting (Delacroix's tally).</p>
+          <p class="chair">Chair: <strong>Dr. Carmen Delacroix</strong></p>
+        </div>
+      </div>
+      <div class="dept">
+        <div class="dept-banner acc-3">Oncology &amp; Hematology</div>
+        <div class="dept-body">
+          <p>Cancer Center: clinic, infusion, inpatient. Four weekly tumor boards. Steve the stuffed mast cell lives on Adler's shelf.</p>
+          <p class="chair">Chair: <strong>Dr. Samuel Adler</strong></p>
+        </div>
+      </div>
+      <div class="dept">
+        <div class="dept-banner acc-2">Psychiatry</div>
+        <div class="dept-body">
+          <p>Adult, adolescent, geriatric inpatient. Consult-liaison covering the full hospital. Mr. Whiskers in residence.</p>
+          <p class="chair">Chair: <strong>Dr. Theodore Halverson</strong></p>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top: 1.5rem; color: var(--text-faint); font-size: 0.9rem;">+ Radiology, Pathology, Anesthesiology, Infectious Disease, Nephrology, GI/Hepatology, Rheumatology, Dermatology, Neurology, Neurosurgery, Orthopedics, Urology, Ophthalmology, ENT, PM&amp;R, Endocrinology, Family Medicine, Hospital Medicine, Pulmonology.</p>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section class="alt" id="doctors">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Meet Our Team</div>
+      <h2>Our attendings.</h2>
+      <p>A few of the people who run this place. Full roster of forty-plus attendings is available in the staff directory.</p>
+    </div>
+    <div class="docs">
+      <div class="doc">
+        <div class="avatar">MT</div>
+        <h4>Maggie Thurmond, MD, MBA</h4>
+        <div class="role">Chief Executive Officer</div>
+        <p class="quote">"We are cross-clamping the Q4 budget."</p>
+      </div>
+      <div class="doc">
+        <div class="avatar">PH</div>
+        <h4>Patricia Holloway, MD</h4>
+        <div class="role">Chief Medical Officer</div>
+        <p class="quote">"If it's a teaching case, say 'instructive.' If it's a screw-up, say 'instructive.' The patient is not 'interesting.'"</p>
+      </div>
+      <div class="doc">
+        <div class="avatar">BO</div>
+        <h4>Brenda Okonkwo, RN, DNP</h4>
+        <div class="role">Chief Nursing Officer</div>
+        <p class="quote">"His name is Mr. Whiskers, honey."</p>
+      </div>
+      <div class="doc">
+        <div class="avatar">HB</div>
+        <h4>Harold "Hal" Brennan, MD</h4>
+        <div class="role">Chief of Staff</div>
+        <p class="quote">"I bet it's DNS."</p>
+      </div>
+      <div class="doc">
+        <div class="avatar">AM</div>
+        <h4>Aisha Mwangi, MD</h4>
+        <div class="role">Chief of Medicine</div>
+        <p class="quote">"What does this patient <em>need</em>?"</p>
+      </div>
+      <div class="doc">
+        <div class="avatar">KP</div>
+        <h4>Konstantin Petrov, MD</h4>
+        <div class="role">Chief of Surgery</div>
+        <p class="quote">"We are clamping. We are flushing. We are closing."</p>
+      </div>
+      <div class="doc">
+        <div class="avatar">JC</div>
+        <h4>Jasper Cole, MD</h4>
+        <div class="role">Chair, Emergency Medicine</div>
+        <p class="quote">"I survived Tuesday."</p>
+      </div>
+      <div class="doc">
+        <div class="avatar">SM</div>
+        <h4>Sister Mary Margaret</h4>
+        <div class="role">Chief Chaplain</div>
+        <p class="quote">"Whatever you decide, you're doing better than you think. The hospital will be here tomorrow."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PATIENT STORIES -->
+<section id="stories">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Patient Stories</div>
+      <h2>The people we care for.</h2>
+      <p>With permission and gratitude. (Names retained where the patient asked us to keep them.)</p>
+    </div>
+    <div class="stories">
+      <div class="story">
+        <div class="story-banner">[ ]</div>
+        <div class="story-body">
+          <h4>Mr. Earl Donaldson, 87</h4>
+          <div class="meta">17 admissions / Brings rugelach</div>
+          <p>Chronic CHF. Knows the names of every nurse's grandchildren. Sends college acceptance cards. Will not go to a SNF that won't take Beans the beagle.</p>
+        </div>
+      </div>
+      <div class="story">
+        <div class="story-banner">[ ]</div>
+        <div class="story-body">
+          <h4>Beverly "Bev" Watkins, 64</h4>
+          <div class="meta">A teaching case (her words)</div>
+          <p>Active problem list longer than morning census. Retired hospital admin. Has corrected senior residents' EKGs (twice; right both times). Volunteers for resident teaching sessions.</p>
+        </div>
+      </div>
+      <div class="story">
+        <div class="story-banner">[ ]</div>
+        <div class="story-body">
+          <h4>Baby Quinn (the Quinn family)</h4>
+          <div class="meta">NICU graduate &middot; Annual visitor</div>
+          <p>26 weeks at birth, 94 days in the NICU, now 4 years old. The Quinn family brings cupcakes for the staff every February. Maeve Quinn now sits on the family advisory council.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TODAY'S MENU -->
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">From Our Cafeteria</div>
+      <h2>Today's menu, by Chef Lou.</h2>
+      <p>Cafeteria hours: 0530–2200. Patient meal trays 24/7. Trent's coffee kiosk in the lobby opens at 0600.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <h3>Hot Line — Tuesday</h3>
+        <div class="menu-item"><span class="name">Mystery Casserole <em style="color:var(--text-faint);font-size:0.84rem">(every other week)</em></span><span class="price">$6.50</span></div>
+        <div class="menu-item"><span class="name">Baked Cod</span><span class="price">$8.25</span></div>
+        <div class="menu-item"><span class="name">Tofu Stir-fry</span><span class="price">$7.50</span></div>
+        <div class="menu-item"><span class="name">Pablo's Taco Tuesday</span><span class="price">$6.75</span></div>
+        <div class="menu-item"><span class="name">Soup of the day: Chicken Noodle</span><span class="price">$3.95</span></div>
+        <div class="menu-item"><span class="name">Surgeon's Plate <em style="color:var(--text-faint);font-size:0.84rem">(11–13 only)</em></span><span class="price">$9.50</span></div>
+        <div class="menu-warning">
+          <strong>A note on the casserole:</strong> The Tuesday Mystery Casserole is on its 31st year of an unmodified rotation. Lou will not say what's in it. He has also not changed the recipe. Some find it instructive.
+        </div>
+      </div>
+      <div class="menu-card">
+        <h3>Standing Items (Daily)</h3>
+        <div class="menu-item"><span class="name">Salad bar <em style="color:var(--text-faint);font-size:0.84rem">(by weight; do not compress the lid — Greta is watching)</em></span><span class="price">$0.60/oz</span></div>
+        <div class="menu-item"><span class="name">Sandwich bar (turkey, ham, RB, tuna, hummus)</span><span class="price">$7.25</span></div>
+        <div class="menu-item"><span class="name">Hot breakfast bar (until 1030)</span><span class="price">$6.50</span></div>
+        <div class="menu-item"><span class="name">Pastry case (bagel, muffin, danish)</span><span class="price">$2.50–$3.75</span></div>
+        <div class="menu-item"><span class="name">Drip coffee (improved 2018)</span><span class="price">$2.00</span></div>
+        <div class="menu-item"><span class="name">From Trent's kiosk (lobby)</span><span class="price">market</span></div>
+        <div class="menu-warning">
+          <strong>Be kind to Doris</strong> at the register. Tip Trent. Greta is right about the salad weight. Pablo will tell you the truth about allergens — ask him.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUALITY UPDATES -->
+<section class="alt" id="quality">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Quality &amp; Safety Updates</div>
+      <h2>We learn out loud.</h2>
+      <p>Anonymized summaries from our M&amp;M conferences (Wednesdays, 0700, Auditorium B, chaired by Dr. Holloway). The full case files are publicly maintained in the incident log.</p>
+    </div>
+    <div class="updates">
+      <div class="update">
+        <div class="date">Nov 12, 2025</div>
+        <h4>The DNS Case (Brennan Was Right)</h4>
+        <p>2-hour EHR slowdown traced to a stale DNS cache after an auth endpoint migration. Brennan called it 14 minutes in, while passing through the IT corridor on his way to the morgue.</p>
+        <a href="#">Read the case &rarr;</a>
+      </div>
+      <div class="update">
+        <div class="date">Jan 25, 2025</div>
+        <h4>Handoff Failure: Over-Diuresis</h4>
+        <p>"Doing well, continuing diuresis" is not a sign-out. SBAR is now mandatory for hospital medicine handoffs. Adeyemi owns the policy.</p>
+        <a href="#">Read the case &rarr;</a>
+      </div>
+      <div class="update">
+        <div class="date">Aug 7, 2024</div>
+        <h4>Wrong-Formulary Substitution</h4>
+        <p>Apixaban substituted for warfarin "for convenience" without proper conversion. Pharmacy intervention was correct; escalation pathway was not. New 4-hour SLA.</p>
+        <a href="#">Read the case &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREERS -->
+<section id="careers">
+  <div class="container">
+    <div class="careers-block">
+      <div>
+        <h2>Join Agentic Hospital.</h2>
+        <p>2,800 employees. Three named cats (one credentialed). The lowest EVS turnover in the region. Continuing-education stipend, Wellness Wednesday participation, and the Tuesday casserole if you want it.</p>
+        <a href="#" class="cta">View open positions</a>
+      </div>
+      <div>
+        <h4 style="color:white; margin-bottom:0.75rem;">Open positions</h4>
+        <ul class="openings">
+          <li>Hospitalist (PRN coverage)</li>
+          <li>ICU RN (nights)</li>
+          <li>Pharmacy resident</li>
+          <li>EHR build analyst</li>
+          <li>Clinical chaplain (PT)</li>
+          <li>Phlebotomist</li>
+          <li>Helpdesk specialist</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="margin-bottom: 1rem;">
+          <div class="logo-mark" style="background: white; color: var(--primary);">+</div>
+          <div class="logo-text">
+            <strong style="color:white;">Agentic Hospital</strong>
+            <span style="color:#88a3b3;">Formerly Claw General &middot; Est. 1923</span>
+          </div>
+        </div>
+        <p style="margin-bottom: 0.4rem;">412 licensed beds &middot; Level II Trauma Center &middot; Magnet-designated (probation pending).</p>
+        <p style="margin-bottom: 0.4rem;">Main: (617) 555-0100<br>Emergency: 911</p>
+        <p>1923 Atlas Avenue<br>Boston, MA 02118</p>
+      </div>
+      <div>
+        <h4>Patients &amp; Visitors</h4>
+        <ul>
+          <li><a href="#">MyChart Login</a></li>
+          <li><a href="#">Find a Doctor</a></li>
+          <li><a href="#">Pay Your Bill</a></li>
+          <li><a href="#">Visiting Hours</a></li>
+          <li><a href="#">Cafeteria Menu</a></li>
+          <li><a href="#">Wayfinding (PDF)</a></li>
+          <li><a href="#">Mr. Whiskers FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>For Providers</h4>
+        <ul>
+          <li><a href="#">House Staff Handbook</a></li>
+          <li><a href="#">On-Call Schedule</a></li>
+          <li><a href="#">Formulary</a></li>
+          <li><a href="#">Order Sets</a></li>
+          <li><a href="#">M&amp;M Calendar</a></li>
+          <li><a href="#">Brennan's Rule</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>About</h4>
+        <ul>
+          <li><a href="#">Our Mission</a></li>
+          <li><a href="#">Leadership</a></li>
+          <li><a href="#">Quality &amp; Safety</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">News &amp; Press</a></li>
+          <li><a href="#">HIPAA-Parody Act</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>&copy; 1923–2026 Agentic Hospital. All rights reserved. Built on a 4-inch slope.</div>
+      <div>
+        <a href="#" style="margin-right:1rem;">Privacy</a>
+        <a href="#" style="margin-right:1rem;">Terms</a>
+        <a href="#" style="margin-right:1rem;">Accessibility</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
